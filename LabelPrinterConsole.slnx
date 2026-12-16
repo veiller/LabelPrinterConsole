@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="LabelPrinterConsole.csproj" />
+  <Project Path="Tests/LabelPrinterConsole.Tests.csproj" />
+</Solution>

@@ -1,0 +1,176 @@
+[
+  {
+    "Group": "基础测试",
+    "Name": "英文测试",
+    "Hint": "用内置 0 号字体检查出纸。可改 ^FO 坐标、^A0 字号和 ^FD 内容。",
+    "Code": "^XA\n^FO30,30^A0N,28,28^FDEnglish ABC abc 1234567890^FS\n^XZ"
+  },
+  {
+    "Group": "基础测试",
+    "Name": "数字测试",
+    "Hint": "用内置 0 号字体检查出纸。可改 ^FO 坐标、^A0 字号和 ^FD 内容。",
+    "Code": "^XA\n^FO30,30^A0N,28,28^FD1234567890^FS\n^XZ"
+  },
+  {
+    "Group": "基础测试",
+    "Name": "简体中文",
+    "Hint": "^CI28 选择 UTF-8。0 号字体可能缺字，请与「指定字体」对比。可改 ^FD 内容和 ^FO 坐标。",
+    "Code": "^XA\n^CI28\n^FO30,30^A0N,28,28^FD简体中文 标签打印测试^FS\n^XZ"
+  },
+  {
+    "Group": "基础测试",
+    "Name": "繁体中文",
+    "Hint": "^CI28 选择 UTF-8。0 号字体可能缺字，请与「指定字体」对比。可改 ^FD 内容和 ^FO 坐标。",
+    "Code": "^XA\n^CI28\n^FO30,30^A0N,28,28^FD繁體中文 標籤列印測試^FS\n^XZ"
+  },
+  {
+    "Group": "基础测试",
+    "Name": "日文测试",
+    "Hint": "^CI28 选择 UTF-8。0 号字体可能缺字，请与「指定字体」对比。可改 ^FD 内容和 ^FO 坐标。",
+    "Code": "^XA\n^CI28\n^FO30,30^A0N,28,28^FD日本語 ラベル印刷テスト^FS\n^XZ"
+  },
+  {
+    "Group": "基础测试",
+    "Name": "特殊字符",
+    "Hint": "^CI28 选择 UTF-8。0 号字体可能缺字，请与「指定字体」对比。可改 ^FD 内容和 ^FO 坐标。",
+    "Code": "^XA\n^CI28\n^FO30,30^A0N,28,28^FD特殊字符 ￥ ¥ ℃ ① ② ③^FS\n^XZ"
+  },
+  {
+    "Group": "基础测试",
+    "Name": "中英日混合",
+    "Hint": "^CI28 选择 UTF-8。0 号字体可能缺字，请与「指定字体」对比。可改 ^FD 内容和 ^FO 坐标。",
+    "Code": "^XA\n^CI28\n^FO30,30^A0N,28,28^FDEnglish ABC abc 1234567890^FS\n^FO30,78^A0N,28,28^FD简体中文 标签打印测试^FS\n^FO30,126^A0N,28,28^FD繁體中文 標籤列印測試^FS\n^FO30,174^A0N,28,28^FD日本語 ラベル印刷テスト^FS\n^FO30,222^A0N,28,28^FD特殊字符 ￥ ¥ ℃ ① ② ③^FS\n^XZ"
+  },
+  {
+    "Group": "字体调试",
+    "Name": "内置字体目录",
+    "Hint": "打印 Z: 中的 FNT 字体清单。请确认模拟模式支持 ^WD，目录可能占多张标签。",
+    "Code": "^XA\n^WDZ:*.FNT\n^XZ"
+  },
+  {
+    "Group": "字体调试",
+    "Name": "下载字体 · TTF",
+    "Hint": "打印 E: 中的 TTF 清单，可将 E: 改为 R:。TTF 筛选需固件支持，目录可能占多张标签。",
+    "Code": "^XA\n^WDE:*.TTF\n^XZ"
+  },
+  {
+    "Group": "字体调试",
+    "Name": "下载字体 · FNT",
+    "Hint": "打印 E: 中的 FNT 清单，可将 E: 改为 R:。TTF 筛选需固件支持，目录可能占多张标签。",
+    "Code": "^XA\n^WDE:*.FNT\n^XZ"
+  },
+  {
+    "Group": "字体调试",
+    "Name": "内置字体对照",
+    "Hint": "比较 A、D、0 号字体。调整 ^A 后的字体标识与点数。",
+    "Code": "^XA\n^FO30,30^AAN,27,15^FDA  ABC 123^FS\n^FO30,80^ADN,36,20^FDD  ABC 123^FS\n^FO30,140^A0N,42,35^FD0  ABC 123^FS\n^XZ"
+  },
+  {
+    "Group": "字体调试",
+    "Name": "指定字体",
+    "Hint": "将 E:CJK.TTF 替换为设备中已有的字体路径。^A@ 需固件支持，可分别指定中日文字体。",
+    "Code": "^XA\n^CI28\n^FO30,30^A@N,30,30,E:CJK.TTF^FD简体中文 标签打印测试^FS\n^FO30,80^A@N,30,30,E:CJK.TTF^FD繁體中文 標籤列印測試^FS\n^FO30,130^A@N,30,30,E:CJK.TTF^FD日本語 ラベル印刷テスト^FS\n^XZ"
+  },
+  {
+    "Group": "字体调试",
+    "Name": "默认与指定字体",
+    "Hint": "先替换 E:CJK.TTF。上行用 0 号字体，下行用设备字体，比较同一段中文与假名。",
+    "Code": "^XA\n^CI28\n^FO30,30^A0N,30,30^FD标签 日文 あいう^FS\n^FO30,90^A@N,30,30,E:CJK.TTF^FD标签 日文 あいう^FS\n^XZ"
+  },
+  {
+    "Group": "字体调试",
+    "Name": "字号对比",
+    "Hint": "使用 0 号字体。^A0N 后两项分别控制高度、宽度，单位为点。",
+    "Code": "^XA\n^FO30,30^A0N,24,24^FDABC 24^FS\n^FO30,88^A0N,36,36^FDABC 36^FS\n^FO30,146^A0N,48,48^FDABC 48^FS\n^XZ"
+  },
+  {
+    "Group": "格式测试",
+    "Name": "坐标定位",
+    "Hint": "^FO 为水平、垂直位置，单位为点。按打印分辨率和纸张大小调整。",
+    "Code": "^XA\n^FO30,30^A0N,30,30^FD30,30^FS\n^FO150,100^A0N,30,30^FD150,100^FS\n^XZ"
+  },
+  {
+    "Group": "格式测试",
+    "Name": "文字旋转",
+    "Hint": "^A0R 顺时针旋转 90°。可改为 N、I、B 测试其他方向。",
+    "Code": "^XA\n^FO30,30^A0R,32,32^FDABC 123^FS\n^XZ"
+  },
+  {
+    "Group": "格式测试",
+    "Name": "边框",
+    "Hint": "^GB 依次指定宽、高、线宽。按标签尺寸修改点数。",
+    "Code": "^XA\n^FO30,30^GB300,160,4^FS\n^XZ"
+  },
+  {
+    "Group": "格式测试",
+    "Name": "横线",
+    "Hint": "^GB 依次指定宽、高、线宽。按标签尺寸修改点数。",
+    "Code": "^XA\n^FO30,30^GB300,4,4^FS\n^XZ"
+  },
+  {
+    "Group": "格式测试",
+    "Name": "竖线",
+    "Hint": "^GB 依次指定宽、高、线宽。按标签尺寸修改点数。",
+    "Code": "^XA\n^FO30,30^GB4,160,4^FS\n^XZ"
+  },
+  {
+    "Group": "条码测试",
+    "Name": "Code 128",
+    "Hint": "调整 ^BY 模块宽度、^BC 高度和 ^FD 数据，留足左右静区。",
+    "Code": "^XA\n^FO40,30^BY2^BCN,100,Y,N,N^FDABC123^FS\n^XZ"
+  },
+  {
+    "Group": "条码测试",
+    "Name": "二维码",
+    "Hint": "需支持 QR Model 2。修改 ^BQN 的放大倍数及 LA, 后的数据。",
+    "Code": "^XA\n^FO40,40^BQN,2,5^FDLA,012345^FS\n^XZ"
+  },
+  {
+    "Group": "设备诊断",
+    "Name": "打印配置标签",
+    "Hint": "检查固件、分辨率和设备配置。无需参数，SZPL 模式请先确认支持 ~WC。",
+    "Code": "~WC"
+  },
+  {
+    "Group": "设备诊断",
+    "Name": "存储目录",
+    "Hint": "打印 E: 的全部对象，可改为 R: 查看临时内存。清单可能使用多张标签。",
+    "Code": "^XA\n^WDE:*.*\n^XZ"
+  },
+  {
+    "Group": "完整标签",
+    "Name": "英文库位示例",
+    "Hint": "203 dpi · 50 × 30 mm。检查窄纸留白、库位大字和 Code 128，扫码应为 A03B07。",
+    "Code": "^XA\n^PW400\n^LL240\n^CI28\n^FO10,10^GB380,220,2^FS\n^FO10,59^GB380,2,2^FS\n^FO26,23^A0N,25,25^FDLOCATION^FS\n^FO263,25^A0N,22,22^FDZONE A^FS\n^FO54,70^A0N,48,48^FDA03B07^FS\n^FO48,138^BY3^BCN,68,N,N,N^FDA03B07^FS\n^XZ"
+  },
+  {
+    "Group": "完整标签",
+    "Name": "简中物料示例",
+    "Hint": "203 dpi · 60 × 40 mm。检查物料、批次和数量。二维码内容为 MT2048。0 号字体需支持对应语言。",
+    "Code": "^XA\n^PW480\n^LL320\n^CI28\n^FO12,12^GB456,296,2^FS\n^FO12,75^GB456,2,2^FS\n^FO12,248^GB456,2,2^FS\n^FO282,75^GB2,173,2^FS\n^FO26,27^A0N,32,32^FD物料识别卡^FS\n^FO317,31^A0N,25,22^FDMT2048^FS\n^FO27,93^A0N,26,26^FD尼龙垫圈^FS\n^FO27,144^A0N,23,23^FD规格  M8^FS\n^FO27,195^A0N,23,21^FD批次  L2607^FS\n^FO321,108^BQN,2,5^FDMA,MT2048^FS\n^FO28,266^A0N,25,25^FD数量  200 件^FS\n^FO307,266^A0N,24,24^FDA-12^FS\n^XZ"
+  },
+  {
+    "Group": "完整标签",
+    "Name": "繁中资产示例",
+    "Hint": "203 dpi · 70 × 40 mm。检查繁体字、资产编号和二维码，扫码应为 IT-0261。0 号字体需支持对应语言。",
+    "Code": "^XA\n^PW560\n^LL320\n^CI28\n^FO12,12^GB536,296,3^FS\n^FO12,81^GB536,3,3^FS\n^FO337,81^GB3,227,3^FS\n^FO29,30^A0N,32,32^FD固定資產^FS\n^FO355,32^A0N,25,22^FDIT-0261^FS\n^FO30,101^A0N,25,25^FD條碼掃描器^FS\n^FO30,150^A0N,24,24^FD保管部門  倉儲組^FS\n^FO30,199^A0N,24,24^FD位置  收貨區^FS\n^FO30,249^A0N,22,21^FD登錄  2026-12^FS\n^FO370,122^BQN,2,7^FDMA,IT-0261^FS\n^XZ"
+  },
+  {
+    "Group": "完整标签",
+    "Name": "日文检验示例",
+    "Hint": "203 dpi · 80 × 50 mm。检查日文假名、判定栏和 Code 128，扫码应为 QC261216。0 号字体需支持对应语言。",
+    "Code": "^XA\n^PW640\n^LL400\n^CI28\n^FO14,14^GB612,372,2^FS\n^FO14,90^GB612,2,2^FS\n^FO14,238^GB612,2,2^FS\n^FO414,90^GB2,148,2^FS\n^FO34,32^A0N,36,36^FD検査記録票^FS\n^FO372,39^A0N,24,22^FD2026/12/16^FS\n^FO34,108^A0N,28,28^FD品名  樹脂カバー^FS\n^FO34,153^A0N,25,25^FDロット  L-081^FS\n^FO34,196^A0N,24,24^FD担当  テスト班^FS\n^FO450,110^A0N,23,23^FD検査結果^FS\n^FO456,151^A0N,51,51^FD合格^FS\n^FO45,268^BY2^BCN,84,N,N,N^FDQC261216^FS\n^FO342,294^A0N,28,26^FDQC261216^FS\n^XZ"
+  },
+  {
+    "Group": "完整标签",
+    "Name": "中日外箱示例",
+    "Hint": "203 dpi · 100 × 70 mm。同时检查中日文字、条码和二维码。两种码都应读出 BX26121601。0 号字体需支持对应语言。",
+    "Code": "^XA\n^PW800\n^LL560\n^CI28\n^FO16,16^GB768,528,3^FS\n^FO16,101^GB768,3,3^FS\n^FO16,336^GB768,3,3^FS\n^FO513,101^GB3,235,3^FS\n^FO513,336^GB3,208,3^FS\n^FO39,40^A0N,38,38^FD外箱标识^FS\n^FO246,47^A0N,28,28^FD梱包明細^FS\n^FO559,47^A0N,26,26^FD02 / 06^FS\n^FO40,124^A0N,31,31^FD产品  不锈钢支架^FS\n^FO40,177^A0N,28,28^FD品名  ステンレス金具^FS\n^FO40,233^A0N,25,25^FD批次  LOT-2612^FS\n^FO40,281^A0N,25,25^FD目的地  横浜倉庫^FS\n^FO576,144^BQN,2,7^FDMA,BX26121601^FS\n^FO121,369^BY2^BCN,90,N,N,N^FDBX26121601^FS\n^FO86,487^A0N,28,28^FDBX26121601^FS\n^FO545,368^A0N,25,25^FD装箱数量^FS\n^FO546,416^A0N,44,35^FD24 PCS^FS\n^FO546,490^A0N,22,22^FD6.8 KG^FS\n^XZ"
+  },
+  {
+    "Group": "完整标签",
+    "Name": "日文生产示例",
+    "Hint": "203 dpi · 104 × 107 mm（832 × 856 点）。保留原版 ^A0，需支持日文的 0 号字体。修改垛码时同步更新二维码和托盘编号。",
+    "Code": "^XA\r\n^MMT\r\n^PW832\r\n^LL856\r\n^CI28\r\n\r\n^FX ==========================================\r\n^FX 1. All borders and grid lines (placed first)\r\n^FX ==========================================\r\n^FX Top block outer frame\r\n^FO20,20^GB792,333,2^FS\r\n^FX Top first column vertical line\r\n^FO213,20^GB2,333,2^FS\r\n^FX Top right QR area vertical line\r\n^FO447,20^GB2,333,2^FS\r\n^FX Top internal two horizontal lines\r\n^FO20,133^GB427,2,2^FS\r\n^FO20,247^GB427,2,2^FS\r\n\r\n^FX Bottom block outer frame\r\n^FO20,387^GB792,433,2^FS\r\n^FX Bottom first column vertical line (aligned with top)\r\n^FO213,387^GB2,433,2^FS\r\n^FX Bottom internal two horizontal lines\r\n^FO20,487^GB792,2,2^FS\r\n^FO20,587^GB792,2,2^FS\r\n^FX Pallet row internal vertical lines\r\n^FO400,387^GB2,100,2^FS\r\n^FO567,387^GB2,100,2^FS\r\n\r\n^FX ==========================================\r\n^FX 2. Top block text and data\r\n^FX ==========================================\r\n^FX Left labels\r\n^FO33,53^A0N,30,30^FD生産日付：^FS\r\n^FO33,167^A0N,30,30^FDライン：^FS\r\n^FO33,280^A0N,30,30^FDオーダー^FS\r\n^FO33,310^A0N,30,30^FDコード：^FS\r\n\r\n^FX Right data\r\n^FO227,47^A0N,32,32^FD2026/12/15^FS\r\n^FO227,80^A0N,32,32^FD14:35:08^FS\r\n^FO227,167^A0N,32,32^FDL-02^FS\r\n^FO227,280^A0N,32,32^FDPO261215^FS\r\n\r\n^FX QR Code\r\n^FO533,87^BQN,2,7^FDQA,26121501^FS\r\n\r\n^FX ==========================================\r\n^FX 3. Bottom block text and data\r\n^FX ==========================================\r\n^FX Pallet row\r\n^FO33,407^A0N,28,28^FDパレット^FS\r\n^FO33,443^A0N,28,28^FD番号：^FS\r\n^FO227,413^A0N,32,32^FD26121501^FS\r\n^FO413,413^A0N,25,25^FDケース数量^FS\r\n^FO580,413^A0N,32,32^FD48 C/S^FS\r\n\r\n^FX Item code row\r\n^FO33,507^A0N,30,30^FD品物コード：^FS\r\n^FO227,507^A0N,33,33^FDJP-10025-A^FS\r\n\r\n^FX Product name row\r\n^FO33,680^A0N,30,30^FD製品名：^FS\r\n^FO227,647^A0N,27,27^FB533,3,7,L,0^FD耐熱樹脂ケース（ホワイト）^FS\r\n\r\n^XZ"
+  }
+]

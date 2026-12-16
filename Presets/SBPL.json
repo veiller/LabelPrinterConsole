@@ -1,0 +1,146 @@
+[
+  {
+    "Group": "基础测试",
+    "Name": "英文测试",
+    "Hint": "原生 SBPL，使用 S 点阵字体。可改 H、V 坐标和 S 后的文本。",
+    "Code": "<ESC>A<ESC>V30<ESC>H30<ESC>SEnglish ABC abc 1234567890<ESC>Q1<ESC>Z"
+  },
+  {
+    "Group": "基础测试",
+    "Name": "数字测试",
+    "Hint": "原生 SBPL，使用 S 点阵字体。可改 H、V 坐标和 S 后的文本。",
+    "Code": "<ESC>A<ESC>V30<ESC>H30<ESC>S1234567890<ESC>Q1<ESC>Z"
+  },
+  {
+    "Group": "基础测试",
+    "Name": "简体中文",
+    "Hint": "需支持 RG 的机型。首项 0 为 UTF-8，字体集 6 简中、4 繁中、5 日文。后续为样式、宽、高和文本。",
+    "Code": "<ESC>A<ESC>V30<ESC>H30<ESC>RG0,6,0,28,28,简体中文 标签打印测试<ESC>Q1<ESC>Z"
+  },
+  {
+    "Group": "基础测试",
+    "Name": "繁体中文",
+    "Hint": "需支持 RG 的机型。首项 0 为 UTF-8，字体集 6 简中、4 繁中、5 日文。后续为样式、宽、高和文本。",
+    "Code": "<ESC>A<ESC>V30<ESC>H30<ESC>RG0,4,0,28,28,繁體中文 標籤列印測試<ESC>Q1<ESC>Z"
+  },
+  {
+    "Group": "基础测试",
+    "Name": "日文测试",
+    "Hint": "需支持 RG 的机型。首项 0 为 UTF-8，字体集 6 简中、4 繁中、5 日文。后续为样式、宽、高和文本。",
+    "Code": "<ESC>A<ESC>V30<ESC>H30<ESC>RG0,5,0,28,28,日本語 ラベル印刷テスト<ESC>Q1<ESC>Z"
+  },
+  {
+    "Group": "基础测试",
+    "Name": "特殊字符",
+    "Hint": "需支持 RG 的机型。首项 0 为 UTF-8，字体集 6 简中、4 繁中、5 日文。后续为样式、宽、高和文本。",
+    "Code": "<ESC>A<ESC>V30<ESC>H30<ESC>RG0,4,0,28,28,特殊字符 ￥ ¥ ℃ ① ② ③<ESC>Q1<ESC>Z"
+  },
+  {
+    "Group": "基础测试",
+    "Name": "中英日混合",
+    "Hint": "需支持 RG 的机型。首项 0 为 UTF-8，字体集 6 简中、4 繁中、5 日文。后续为样式、宽、高和文本。",
+    "Code": "<ESC>A<ESC>V30<ESC>H30<ESC>RG0,0,0,28,28,English ABC abc 1234567890<ESC>V78<ESC>H30<ESC>RG0,6,0,28,28,简体中文 标签打印测试<ESC>V126<ESC>H30<ESC>RG0,4,0,28,28,繁體中文 標籤列印測試<ESC>V174<ESC>H30<ESC>RG0,5,0,28,28,日本語 ラベル印刷テスト<ESC>V222<ESC>H30<ESC>RG0,4,0,28,28,特殊字符 ￥ ¥ ℃ ① ② ③<ESC>Q1<ESC>Z"
+  },
+  {
+    "Group": "字体调试",
+    "Name": "内置字体对照",
+    "Hint": "比较 S、M、XM 点阵字体。可换为设备支持的其他字体标识。",
+    "Code": "<ESC>A<ESC>V30<ESC>H30<ESC>SS  ABC 123<ESC>V70<ESC>H30<ESC>MM  ABC 123<ESC>V115<ESC>H30<ESC>XMXM  ABC 123<ESC>Q1<ESC>Z"
+  },
+  {
+    "Group": "字体调试",
+    "Name": "指定字体",
+    "Hint": "需支持 RH，先将 sample.ttf 改为设备字体文件名。首项 0 为 UTF-8，可修改宽高和文本。",
+    "Code": "<ESC>A<ESC>V30<ESC>H30<ESC>RH0,sample.ttf,0,032,032,标签 日本語 テスト<ESC>Q1<ESC>Z"
+  },
+  {
+    "Group": "字体调试",
+    "Name": "多语言字体对照",
+    "Hint": "需支持 RG。依次使用简中黑体 6、简中明体 11、日文黑体 5、日文明体 10，字体可用性取决于机型。",
+    "Code": "<ESC>A<ESC>V30<ESC>H30<ESC>RG0,6,0,30,30,简体中文 标签打印测试<ESC>V80<ESC>H30<ESC>RG0,11,0,30,30,简体中文 标签打印测试<ESC>V130<ESC>H30<ESC>RG0,5,0,30,30,日本語 ラベル印刷テスト<ESC>V180<ESC>H30<ESC>RG0,10,0,30,30,日本語 ラベル印刷テスト<ESC>Q1<ESC>Z"
+  },
+  {
+    "Group": "字体调试",
+    "Name": "字号对比",
+    "Hint": "需支持 RG。宽高分别指定为 24、36 和 48 点，可修改字体集及宽高。",
+    "Code": "<ESC>A<ESC>V30<ESC>H30<ESC>RG0,6,0,24,24,标签 24<ESC>V88<ESC>H30<ESC>RG0,6,0,36,36,标签 36<ESC>V146<ESC>H30<ESC>RG0,6,0,48,48,标签 48<ESC>Q1<ESC>Z"
+  },
+  {
+    "Group": "格式测试",
+    "Name": "坐标定位",
+    "Hint": "调整 H 水平、V 垂直位置，单位为点，注意标签可打印范围。",
+    "Code": "<ESC>A<ESC>V30<ESC>H30<ESC>M30,30<ESC>V100<ESC>H150<ESC>M150,100<ESC>Q1<ESC>Z"
+  },
+  {
+    "Group": "格式测试",
+    "Name": "文字旋转",
+    "Hint": "%1 逆时针旋转 90°，可选 0 至 3。更改方向时顺带调整 V 和 H，避免越界。",
+    "Code": "<ESC>A<ESC>%1<ESC>V180<ESC>H80<ESC>MABC 123<ESC>Q1<ESC>Z"
+  },
+  {
+    "Group": "格式测试",
+    "Name": "边框",
+    "Hint": "FW 设置线宽和长度。H 表示水平方向，V 表示垂直方向，单位为点。",
+    "Code": "<ESC>A<ESC>V30<ESC>H30<ESC>FW0404V160H300<ESC>Q1<ESC>Z"
+  },
+  {
+    "Group": "格式测试",
+    "Name": "横线",
+    "Hint": "FW 设置线宽和长度。H 表示水平方向，V 表示垂直方向，单位为点。",
+    "Code": "<ESC>A<ESC>V30<ESC>H30<ESC>FW04H300<ESC>Q1<ESC>Z"
+  },
+  {
+    "Group": "格式测试",
+    "Name": "竖线",
+    "Hint": "FW 设置线宽和长度。H 表示水平方向，V 表示垂直方向，单位为点。",
+    "Code": "<ESC>A<ESC>V30<ESC>H30<ESC>FW04V160<ESC>Q1<ESC>Z"
+  },
+  {
+    "Group": "条码测试",
+    "Name": "Code 128",
+    "Hint": "BG 后为两位窄条宽度和三位高度，>H 选择字符集 B。可改 ABC123。",
+    "Code": "<ESC>A<ESC>V30<ESC>H40<ESC>BG02100>HABC123<ESC>Q1<ESC>Z"
+  },
+  {
+    "Group": "条码测试",
+    "Name": "二维码",
+    "Hint": "需支持 2D30。05 为模块大小，DS1 指定数字，替换末尾的 012345。",
+    "Code": "<ESC>A<ESC>V40<ESC>H40<ESC>2D30,L,05,0,0<ESC>DS1,012345<ESC>Q1<ESC>Z"
+  },
+  {
+    "Group": "完整标签",
+    "Name": "英文库位示例",
+    "Hint": "203 dpi · 50 × 30 mm。检查窄纸留白、库位大字和 Code 128，扫码应为 A03B07。",
+    "Code": "<ESC>A<ESC>A102400400<ESC>V10<ESC>H10<ESC>FW0202V220H380<ESC>V59<ESC>H10<ESC>FW02H380<ESC>V23<ESC>H26<ESC>XMLOCATION<ESC>V25<ESC>H263<ESC>MZONE A<ESC>V70<ESC>H54<ESC>XBA03B07<ESC>V138<ESC>H48<ESC>BG03068>HA03B07<ESC>Q1<ESC>Z"
+  },
+  {
+    "Group": "完整标签",
+    "Name": "简中物料示例",
+    "Hint": "203 dpi · 60 × 40 mm。检查物料、批次和数量。二维码内容为 MT2048。需 RG 字体集 0、6。",
+    "Code": "<ESC>A<ESC>A103200480<ESC>V12<ESC>H12<ESC>FW0202V296H456<ESC>V75<ESC>H12<ESC>FW02H456<ESC>V248<ESC>H12<ESC>FW02H456<ESC>V75<ESC>H282<ESC>FW02V173<ESC>V27<ESC>H26<ESC>RG0,6,0,32,32,物料识别卡<ESC>V31<ESC>H317<ESC>RG0,0,0,22,25,MT2048<ESC>V93<ESC>H27<ESC>RG0,6,0,26,26,尼龙垫圈<ESC>V144<ESC>H27<ESC>RG0,6,0,23,23,规格  M8<ESC>V195<ESC>H27<ESC>RG0,6,0,21,23,批次  L2607<ESC>V108<ESC>H321<ESC>2D30,M,05,0,0<ESC>DS2,MT2048<ESC>V266<ESC>H28<ESC>RG0,6,0,25,25,数量  200 件<ESC>V266<ESC>H307<ESC>RG0,0,0,24,24,A-12<ESC>Q1<ESC>Z"
+  },
+  {
+    "Group": "完整标签",
+    "Name": "繁中资产示例",
+    "Hint": "203 dpi · 70 × 40 mm。检查繁体字、资产编号和二维码，扫码应为 IT-0261。需 RG 字体集 0、4。",
+    "Code": "<ESC>A<ESC>A103200560<ESC>V12<ESC>H12<ESC>FW0303V296H536<ESC>V81<ESC>H12<ESC>FW03H536<ESC>V81<ESC>H337<ESC>FW03V227<ESC>V30<ESC>H29<ESC>RG0,4,0,32,32,固定資產<ESC>V32<ESC>H355<ESC>RG0,0,0,22,25,IT-0261<ESC>V101<ESC>H30<ESC>RG0,4,0,25,25,條碼掃描器<ESC>V150<ESC>H30<ESC>RG0,4,0,24,24,保管部門  倉儲組<ESC>V199<ESC>H30<ESC>RG0,4,0,24,24,位置  收貨區<ESC>V249<ESC>H30<ESC>RG0,4,0,21,22,登錄  2026-12<ESC>V122<ESC>H370<ESC>2D30,M,07,0,0<ESC>DS2,IT-0261<ESC>Q1<ESC>Z"
+  },
+  {
+    "Group": "完整标签",
+    "Name": "日文检验示例",
+    "Hint": "203 dpi · 80 × 50 mm。检查日文假名、判定栏和 Code 128，扫码应为 QC261216。需 RG 字体集 0、5。",
+    "Code": "<ESC>A<ESC>A104000640<ESC>V14<ESC>H14<ESC>FW0202V372H612<ESC>V90<ESC>H14<ESC>FW02H612<ESC>V238<ESC>H14<ESC>FW02H612<ESC>V90<ESC>H414<ESC>FW02V148<ESC>V32<ESC>H34<ESC>RG0,5,0,36,36,検査記録票<ESC>V39<ESC>H372<ESC>RG0,0,0,22,24,2026/12/16<ESC>V108<ESC>H34<ESC>RG0,5,0,28,28,品名  樹脂カバー<ESC>V153<ESC>H34<ESC>RG0,5,0,25,25,ロット  L-081<ESC>V196<ESC>H34<ESC>RG0,5,0,24,24,担当  テスト班<ESC>V110<ESC>H450<ESC>RG0,5,0,23,23,検査結果<ESC>V151<ESC>H456<ESC>RG0,5,0,51,51,合格<ESC>V268<ESC>H45<ESC>BG02084>HQC261216<ESC>V294<ESC>H342<ESC>RG0,0,0,26,28,QC261216<ESC>Q1<ESC>Z"
+  },
+  {
+    "Group": "完整标签",
+    "Name": "中日外箱示例",
+    "Hint": "203 dpi · 100 × 70 mm。同时检查中日文字、条码和二维码。两种码都应读出 BX26121601。需 RG 字体集 0、5、6。",
+    "Code": "<ESC>A<ESC>A105600800<ESC>V16<ESC>H16<ESC>FW0303V528H768<ESC>V101<ESC>H16<ESC>FW03H768<ESC>V336<ESC>H16<ESC>FW03H768<ESC>V101<ESC>H513<ESC>FW03V235<ESC>V336<ESC>H513<ESC>FW03V208<ESC>V40<ESC>H39<ESC>RG0,6,0,38,38,外箱标识<ESC>V47<ESC>H246<ESC>RG0,5,0,28,28,梱包明細<ESC>V47<ESC>H559<ESC>RG0,0,0,26,26,02 / 06<ESC>V124<ESC>H40<ESC>RG0,6,0,31,31,产品  不锈钢支架<ESC>V177<ESC>H40<ESC>RG0,5,0,28,28,品名  ステンレス金具<ESC>V233<ESC>H40<ESC>RG0,6,0,25,25,批次  LOT-2612<ESC>V281<ESC>H40<ESC>RG0,5,0,25,25,目的地  横浜倉庫<ESC>V144<ESC>H576<ESC>2D30,M,07,0,0<ESC>DS2,BX26121601<ESC>V369<ESC>H121<ESC>BG02090>HBX26121601<ESC>V487<ESC>H86<ESC>RG0,0,0,28,28,BX26121601<ESC>V368<ESC>H545<ESC>RG0,6,0,25,25,装箱数量<ESC>V416<ESC>H546<ESC>RG0,0,0,35,44,24 PCS<ESC>V490<ESC>H546<ESC>RG0,0,0,22,22,6.8 KG<ESC>Q1<ESC>Z"
+  },
+  {
+    "Group": "完整标签",
+    "Name": "日文生产示例",
+    "Hint": "203 dpi · 104 × 107 mm（832 × 856 点）。需 RG 日文字体集 5。垛码与 DS1 二维码均用数字，品名按单行排版。",
+    "Code": "<ESC>A<ESC>A108560832<ESC>V20<ESC>H20<ESC>FW0202V333H792<ESC>V20<ESC>H213<ESC>FW02V333<ESC>V20<ESC>H447<ESC>FW02V333<ESC>V133<ESC>H20<ESC>FW02H427<ESC>V247<ESC>H20<ESC>FW02H427<ESC>V387<ESC>H20<ESC>FW0202V433H792<ESC>V387<ESC>H213<ESC>FW02V433<ESC>V487<ESC>H20<ESC>FW02H792<ESC>V587<ESC>H20<ESC>FW02H792<ESC>V387<ESC>H400<ESC>FW02V100<ESC>V387<ESC>H567<ESC>FW02V100<ESC>V53<ESC>H33<ESC>RG0,5,0,30,30,生産日付：<ESC>V167<ESC>H33<ESC>RG0,5,0,30,30,ライン：<ESC>V280<ESC>H33<ESC>RG0,5,0,30,30,オーダー<ESC>V310<ESC>H33<ESC>RG0,5,0,30,30,コード：<ESC>V47<ESC>H227<ESC>RG0,5,0,32,32,2026/12/15<ESC>V80<ESC>H227<ESC>RG0,5,0,32,32,14:35:08<ESC>V167<ESC>H227<ESC>RG0,5,0,32,32,L-02<ESC>V280<ESC>H227<ESC>RG0,5,0,32,32,PO261215<ESC>V87<ESC>H533<ESC>2D30,Q,07,0,0<ESC>DS1,26121501<ESC>V407<ESC>H33<ESC>RG0,5,0,28,28,パレット<ESC>V443<ESC>H33<ESC>RG0,5,0,28,28,番号：<ESC>V413<ESC>H227<ESC>RG0,5,0,32,32,26121501<ESC>V413<ESC>H413<ESC>RG0,5,0,25,25,ケース数量<ESC>V413<ESC>H580<ESC>RG0,5,0,32,32,48 C/S<ESC>V507<ESC>H33<ESC>RG0,5,0,30,30,品物コード：<ESC>V507<ESC>H227<ESC>RG0,5,0,33,33,JP-10025-A<ESC>V680<ESC>H33<ESC>RG0,5,0,30,30,製品名：<ESC>V647<ESC>H227<ESC>RG0,5,0,27,27,耐熱樹脂ケース（ホワイト）<ESC>Q1<ESC>Z"
+  }
+]
