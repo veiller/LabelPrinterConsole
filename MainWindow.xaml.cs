@@ -40,7 +40,7 @@ public partial class MainWindow : Window
         vm.Logs.CollectionChanged += (_, _) => LogScroll.ScrollToTop();
         vm.PropertyChanged += (_, e) =>
         {
-            if (e.PropertyName == nameof(vm.Busy)) SendLabel.Text = vm.Busy ? "处理中…" : "发送指令";
+            if (e.PropertyName == nameof(vm.Reply)) ReplyBox.ScrollToHome();
             if (e.PropertyName == nameof(vm.Selected)) ResetEditor();
         };
         Height = Math.Min(Height, SystemParameters.WorkArea.Height);

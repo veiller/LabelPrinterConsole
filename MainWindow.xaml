@@ -123,7 +123,7 @@
         </DockPanel>
     </Border>
     <Grid Grid.Row="1">
-        <Grid.ColumnDefinitions><ColumnDefinition Width="200"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+        <Grid.ColumnDefinitions><ColumnDefinition Width="220"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
         <Border Style="{StaticResource Panel}" Margin="0,0,12,0">
             <DockPanel>
                 <DockPanel DockPanel.Dock="Top" Margin="14,10,8,9">
@@ -208,7 +208,7 @@
                         <Button DockPanel.Dock="Right" Background="#007873" Foreground="White" FontWeight="DemiBold"
                                 Padding="15,9" Click="Send" IsEnabled="{Binding CanSend}" BorderBrush="#007873">
                             <StackPanel Orientation="Horizontal">
-                                <TextBlock Text="发送指令" x:Name="SendLabel"/>
+                                    <TextBlock Text="{Binding SendLabel}"/>
                                 <TextBlock Text="Ctrl + Enter" FontSize="11" VerticalAlignment="Center" Opacity=".82" Margin="12,0,0,0"/>
                             </StackPanel>
                         </Button>
@@ -242,11 +242,22 @@
     <Border Grid.Row="3" Style="{StaticResource Panel}" Padding="14,7,8,7">
         <DockPanel>
             <DockPanel DockPanel.Dock="Top" Margin="0,0,0,4">
-                <Button Content="清空日志" DockPanel.Dock="Right" Style="{StaticResource Subtle}" Click="ClearLogs"/>
-                <TextBlock Text="操作日志" Style="{StaticResource Heading}"/>
-                <TextBlock Text="最新在前  ·  发送结果不代表已出纸" FontSize="12" Margin="14,0" Foreground="#546A80" VerticalAlignment="Center"/>
+                <Button Content="清空日志" DockPanel.Dock="Right" Style="{StaticResource Subtle}" Click="ClearLogs"
+                        Visibility="{Binding ElementName=LogView,Path=IsChecked,Converter={StaticResource Visible}}"/>
+                <RadioButton x:Name="LogView" GroupName="Output" Content="操作日志" IsChecked="{Binding ShowLogs,Mode=OneWay}"/>
+                <RadioButton GroupName="Output" Content="设备回包" IsChecked="{Binding ShowReply,Mode=TwoWay}"/>
+                <TextBlock Text="最新在前  ·  发送结果不代表已出纸" FontSize="12" Foreground="#546A80" VerticalAlignment="Center"
+                           Visibility="{Binding ElementName=LogView,Path=IsChecked,Converter={StaticResource Visible}}"/>
+                <TextBlock Text="{Binding ReplyStatus}" FontSize="12" Foreground="#006D66" VerticalAlignment="Center"
+                           TextWrapping="Wrap" Visibility="{Binding ShowReply,Converter={StaticResource Visible}}"/>
             </DockPanel>
-            <ScrollViewer VerticalScrollBarVisibility="Auto" x:Name="LogScroll">
+            <Grid>
+            <TextBox x:Name="ReplyBox" Text="{Binding Reply,Mode=OneWay}" IsReadOnly="True" FontFamily="Consolas" FontSize="14"
+                     Visibility="{Binding ShowReply,Converter={StaticResource Visible}}" ToolTip="Ctrl+A 全选，Ctrl+C 复制"
+                     Padding="6,4" BorderThickness="0" Background="#F8FAFC" Foreground="#133B56"
+                     VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Auto"/>
+            <ScrollViewer VerticalScrollBarVisibility="Auto" x:Name="LogScroll"
+                          Visibility="{Binding ElementName=LogView,Path=IsChecked,Converter={StaticResource Visible}}">
                 <ItemsControl ItemsSource="{Binding Logs}">
                     <ItemsControl.ItemTemplate>
                         <DataTemplate>
@@ -264,6 +275,7 @@
                     </ItemsControl.ItemTemplate>
                 </ItemsControl>
             </ScrollViewer>
+            </Grid>
         </DockPanel>
     </Border>
  </Grid>

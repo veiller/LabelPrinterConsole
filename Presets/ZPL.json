@@ -43,20 +43,20 @@
   },
   {
     "Group": "字体调试",
-    "Name": "内置字体目录",
-    "Hint": "打印 Z: 中的 FNT 字体清单。请确认模拟模式支持 ^WD，目录可能占多张标签。",
+    "Name": "内置字体目录（Z:FNT）",
+    "Hint": "打印 Z: 中的内置 FNT 字体清单。请确认模拟模式支持 ^WD，目录可能占多张标签。",
     "Code": "^XA\n^WDZ:*.FNT\n^XZ"
   },
   {
     "Group": "字体调试",
-    "Name": "下载字体 · TTF",
+    "Name": "字体目录（E:TTF）",
     "Hint": "打印 E: 中的 TTF 清单，可将 E: 改为 R:。TTF 筛选需固件支持，目录可能占多张标签。",
     "Code": "^XA\n^WDE:*.TTF\n^XZ"
   },
   {
     "Group": "字体调试",
-    "Name": "下载字体 · FNT",
-    "Hint": "打印 E: 中的 FNT 清单，可将 E: 改为 R:。TTF 筛选需固件支持，目录可能占多张标签。",
+    "Name": "字体目录（E:FNT）",
+    "Hint": "打印 E: 中的 FNT 字体清单，可将 E: 改为 R:。目录可能占多张标签。",
     "Code": "^XA\n^WDE:*.FNT\n^XZ"
   },
   {
@@ -124,6 +124,36 @@
     "Name": "二维码",
     "Hint": "需支持 QR Model 2。修改 ^BQN 的放大倍数及 LA, 后的数据。",
     "Code": "^XA\n^FO40,40^BQN,2,5^FDLA,012345^FS\n^XZ"
+  },
+  {
+    "Group": "目录查询（TCP/IP）",
+    "Name": "查询内置字体（Z:FNT）",
+    "Hint": "通过 ^HW 读取 Z: 内置字体清单，结果显示在「设备回包」。需 TCP/IP 直连，SZPL 支持情况取决于固件。",
+    "Code": "^XA\n^HWZ:*.FNT\n^XZ"
+  },
+  {
+    "Group": "目录查询（TCP/IP）",
+    "Name": "查询字体（E:TTF）",
+    "Hint": "读取 E: 中的 TTF 字体文件名，供 ^A@ 指定字体使用。需 TCP/IP 直连，不打印目录。",
+    "Code": "^XA\n^HWE:*.TTF\n^XZ"
+  },
+  {
+    "Group": "目录查询（TCP/IP）",
+    "Name": "查询字体（E:FNT）",
+    "Hint": "读取 E: 中的 FNT 清单。需 TCP/IP 直连，可将 E: 改为 R: 查询临时存储。",
+    "Code": "^XA\n^HWE:*.FNT\n^XZ"
+  },
+  {
+    "Group": "目录查询（TCP/IP）",
+    "Name": "查询存储目录（E）",
+    "Hint": "读取 E: 中所有对象。可修改盘符和文件扩展名。需 TCP/IP 直连，不打印目录。",
+    "Code": "^XA\n^HWE:*.*\n^XZ"
+  },
+  {
+    "Group": "目录查询（TCP/IP）",
+    "Name": "查询临时目录（R）",
+    "Hint": "读取 R: 的临时对象和剩余空间。需 TCP/IP 直连，不打印目录。",
+    "Code": "^XA\n^HWR:*.*\n^XZ"
   },
   {
     "Group": "设备诊断",

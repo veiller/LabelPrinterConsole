@@ -3,6 +3,7 @@ using System.IO;
 using System.Net;
 using System.Net.Sockets;
 using System.Runtime.InteropServices;
+using System.Text;
 
 namespace LabelPrinterConsole;
 
@@ -25,10 +26,25 @@ internal sealed class TcpTransport : IPrinterTransport
         endpoint = new(ip, number);
     }
 
-    public Task<string> TestAsync(CancellationToken token) => ExecuteAsync(null, token);
-    public Task<string> SendAsync(byte[] bytes, CancellationToken token) => ExecuteAsync(bytes, token);
+    public async Task<string> TestAsync(CancellationToken token)
+    {
+        await ExecuteAsync(null, 0, token);
+        return "TCP 端口可连接，未发送数据";
+    }
 
-    private async Task<string> ExecuteAsync(byte[]? bytes, CancellationToken token)
+    public async Task<string> SendAsync(byte[] bytes, CancellationToken token)
+    {
+        await ExecuteAsync(bytes, 0, token);
+        return "TCP 数据已发送";
+    }
+
+    public async Task<DirectoryReply> QueryAsync(byte[] bytes, int frames, CancellationToken token)
+    {
+        if (frames < 1) throw new ArgumentOutOfRangeException(nameof(frames));
+        return (await ExecuteAsync(bytes, frames, token))!;
+    }
+
+    private async Task<DirectoryReply?> ExecuteAsync(byte[]? bytes, int frames, CancellationToken token)
     {
         using var timeout = CancellationTokenSource.CreateLinkedTokenSource(token);
         timeout.CancelAfter(TimeSpan.FromSeconds(5));
@@ -37,7 +53,7 @@ internal sealed class TcpTransport : IPrinterTransport
         try
         {
             await client.ConnectAsync(endpoint, timeout.Token);
-            if (bytes is null) return "TCP 端口可连接，未发送数据";
+            if (bytes is null) return null;
             stage = "写入";
             var stream = client.GetStream();
             ReadOnlyMemory<byte> pending = bytes;
@@ -47,7 +63,8 @@ internal sealed class TcpTransport : IPrinterTransport
                 await stream.WriteAsync(pending[..length], timeout.Token).ConfigureAwait(false);
                 pending = pending[length..];
             }
-            return "TCP 数据已发送";
+            if (frames == 0) return null;
+            return await DirectoryReply.ReadAsync(stream, frames, token).ConfigureAwait(false);
         }
         catch (OperationCanceledException) when (!token.IsCancellationRequested)
         {
@@ -57,6 +74,53 @@ internal sealed class TcpTransport : IPrinterTransport
         {
             throw new IOException($"TCP {stage}失败（{ex.ErrorCode}）{ex.Message}", ex);
         }
+    }
+}
+
+internal sealed record DirectoryReply(string Text, int Count, string? Warning)
+{
+    // Zebra ^HW replies are ASCII frames. A read can contain a fraction of a frame or several frames.
+    public static async Task<DirectoryReply> ReadAsync(Stream stream, int frames, CancellationToken token)
+    {
+        using var deadline = CancellationTokenSource.CreateLinkedTokenSource(token);
+        deadline.CancelAfter(TimeSpan.FromSeconds(5));
+        const int limit = 1024 * 1024;
+        var buffer = new byte[8192];
+        using var data = new MemoryStream();
+        bool inside = false;
+        DirectoryReply Finish(string? warning)
+        {
+            string text = Encoding.ASCII.GetString(data.GetBuffer(), 0, (int)data.Length)
+                .Replace("\x02", "").Replace("\x03", "\n").Trim('\r', '\n');
+            return new(text, (int)data.Length, warning);
+        }
+        try
+        {
+            while (data.Length < limit)
+            {
+                int size = Math.Min(buffer.Length, limit - (int)data.Length);
+                int count = await stream.ReadAsync(buffer.AsMemory(0, size), deadline.Token).ConfigureAwait(false);
+                if (count == 0) return Finish("打印机已关闭连接");
+                for (int i = 0; i < count; i++)
+                {
+                    if (buffer[i] == 0x02) inside = true;
+                    if (buffer[i] != 0x03 || !inside) continue;
+                    inside = false;
+                    if (--frames == 0)
+                    {
+                        data.Write(buffer, 0, i + 1);
+                        return Finish(null);
+                    }
+                }
+                data.Write(buffer, 0, count);
+            }
+            return Finish("回包达到 1 MiB 上限");
+        }
+        catch (OperationCanceledException) when (!token.IsCancellationRequested)
+        {
+            return Finish("等待回包超时（5 秒）");
+        }
+        catch (IOException ex) { return Finish("读取中断，" + ex.Message); }
     }
 }
 

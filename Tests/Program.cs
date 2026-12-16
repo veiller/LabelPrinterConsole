@@ -72,7 +72,10 @@ internal static class Program
                     throw new InvalidOperationException("ZPL switch failed: " + z.Name);
             }
             Check(pairs.Count > 0, $"bidirectional protocol switch for {pairs.Count} matching presets");
-            switching.UsePreset(zplItems.Single(p => p.Name == "内置字体目录"));
+            foreach (var (name, pattern) in new[] { ("内置字体目录（Z:FNT）", "Z:*.FNT"),
+                ("字体目录（E:TTF）", "E:*.TTF"), ("字体目录（E:FNT）", "E:*.FNT") })
+                Check(zplItems.Single(p => p.Name == name).Code == $"^XA\n^WD{pattern}\n^XZ", name);
+            switching.UsePreset(zplItems.Single(p => p.Name == "内置字体目录（Z:FNT）"));
             var unmatched = switching.Source;
             switching.Protocol = 1;
             Check(switching.Source == unmatched && switching.Hint.Contains("另一指令集"),"unmatched preset preserved");
@@ -241,6 +244,49 @@ internal static class Program
             await Dispatcher.Yield(DispatcherPriority.ApplicationIdle);
             Check(window.Editor.Text == vm.Source && window.Queues.Items.Count > 0,"WPF bindings and queue list");
             Check((string?)window.Queues.SelectedItem == restored,"restored local queue");
+            var query = vm.Items.Single(p => p.Code.Contains("^HWE:*.TTF"));
+            vm.UsePreset(query);
+            await vm.DispatchAsync();
+            Check(vm.ShowReply && vm.ReplyStatus.Contains("未发送") && vm.SendLabel == "查询目录",
+                "local queue blocks host queries");
+            using var printer = new TcpListener(IPAddress.Loopback, 0);
+            printer.Start();
+            vm.Network = true;
+            vm.Address = "127.0.0.1";
+            vm.Port = ((IPEndPoint)printer.LocalEndpoint).Port.ToString();
+            async Task SimulateReply(bool close, params string[] chunks)
+            {
+                var pending = vm.DispatchAsync();
+                using var peer = await printer.AcceptTcpClientAsync(token);
+                var stream = peer.GetStream();
+                byte[] request = new byte[vm.Bytes.Length];
+                await stream.ReadExactlyAsync(request, token);
+                Check(request.SequenceEqual(vm.Bytes), "directory request = HEX");
+                foreach (string chunk in chunks)
+                {
+                    await stream.WriteAsync(System.Text.Encoding.ASCII.GetBytes(chunk), token);
+                    await Task.Delay(25,token);
+                }
+                if (close) peer.Client.Shutdown(SocketShutdown.Send);
+                await pending.WaitAsync(token);
+            }
+            await SimulateReply(false, "\u0002\r\nDIR E:*.TTF\r\n* E:NOTO", "JP.TTF  123456\r\n-102400 bytes free\r\n", "\u0003");
+            await Render(window,"directory",args);
+            Check(vm.Reply.Contains("NOTOJP.TTF") && vm.Reply.EndsWith("bytes free") && !vm.Logs[0].Error &&
+                window.ReplyBox.IsVisible && window.ReplyBox.Text == vm.Reply, "segmented reply ends at ETX on live connection");
+            vm.Source = "^XA^HWZ:*.FNT^HWE:*.TTF^XZ";
+            await SimulateReply(false,"\u0002DIR Z:\u0003\u0002DIR E:\u0003");
+            Check(vm.Reply == "DIR Z:\nDIR E:" && !vm.Logs[0].Error,"two directory frames");
+            vm.UsePreset(query);
+            await SimulateReply(true, "\u0002DIR E:*.TTF");
+            Check(vm.Reply == "DIR E:*.TTF" && vm.Logs[0].Error && vm.ReplyStatus.Contains("不完整"),"truncated response");
+            await SimulateReply(false);
+            Check(vm.Reply.Length == 0 && vm.Logs[0].Error && vm.ReplyStatus.Contains("超时"), "no stale data after timeout");
+            vm.UsePreset(vm.Items.First());
+            await vm.DispatchAsync(true);
+            await Dispatcher.Yield(DispatcherPriority.ApplicationIdle);
+            Check(window.LogScroll.IsVisible && !vm.ShowReply && vm.SendLabel == "发送指令", "normal send restores log view");
+            vm.Network = false;
             vm.Open(file);
             vm.Source = "A\nB\r\nC";
             window.Editor.CaretIndex = window.Editor.Text.Length;

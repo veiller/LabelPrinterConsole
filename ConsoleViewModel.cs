@@ -38,9 +38,27 @@ internal sealed class ConsoleViewModel : INotifyPropertyChanged
     public bool Busy
     {
         get;
-        private set { field = value; Notify(); Notify(nameof(Ready)); Notify(nameof(CanSend)); }
+        private set { field = value; Notify(); Notify(nameof(Ready)); Notify(nameof(CanSend)); Notify(nameof(SendLabel)); }
     }
     public bool Ready => !Busy;
+    public bool ShowReply
+    {
+        get;
+        set { field = value; Notify(); Notify(nameof(ShowLogs)); }
+    }
+    public bool ShowLogs => !ShowReply;
+    public string Reply { get; private set; } = "";
+    public string ReplyStatus { get; private set; } = "选择 TCP/IP，发送 ^HW 查询目录";
+    private void SetReply(string status, string text = "")
+    {
+        ReplyStatus = status;
+        Reply = text;
+        Notify(nameof(ReplyStatus)); Notify(nameof(Reply));
+        ShowReply = true;
+    }
+
+    private int queryCount;
+    public string SendLabel => Busy ? "处理中…" : queryCount > 0 ? "查询目录" : "发送指令";
     public bool CanSend => Ready && Bytes.Length > 0 && !string.IsNullOrWhiteSpace(Source);
     public int Protocol
     {
@@ -115,6 +133,14 @@ internal sealed class ConsoleViewModel : INotifyPropertyChanged
 
     private void UpdateBytes()
     {
+        queryCount = 0;
+        if (!Sbpl)
+        {
+            for (int i = Source.IndexOf("^HW", StringComparison.Ordinal); i >= 0;
+                 i = Source.IndexOf("^HW", i + 3, StringComparison.Ordinal))
+                queryCount++;
+        }
+        Notify(nameof(SendLabel));
         try
         {
             Bytes = CommandData.Encode(Sbpl && formattedSbpl ? CommandData.CompactSbpl(Source) : Source, Sbpl);
@@ -225,6 +251,15 @@ internal sealed class ConsoleViewModel : INotifyPropertyChanged
     public async Task DispatchAsync(bool test = false)
     {
         if (Busy || (!test && !CanSend)) return;
+        int frames = test ? 0 : queryCount;
+        if (frames > 0 && Local)
+        {
+            const string hint = "本地 RAW 队列无法读取 ^HW 回包，请切换到 TCP/IP 直连。未发送指令。";
+            SetReply(hint);
+            Log(hint);
+            return;
+        }
+        ShowReply = false;
         if (Local && string.IsNullOrWhiteSpace(Printer))
         {
             const string prompt = "请先选择本地打印机，再发送指令。";
@@ -239,6 +274,16 @@ internal sealed class ConsoleViewModel : INotifyPropertyChanged
         string details = $"{target} · {Language} · {(test ? 0 : bytes.Length)} 字节";
         try
         {
+            if (frames > 0)
+            {
+                SetReply($"{target} · 正在查询目录…");
+                var reply = await new TcpTransport(Address, Port).QueryAsync(bytes, frames, CancellationToken.None);
+                string status = reply.Warning == null ? "已收到目录" :
+                    reply.Warning + (reply.Count == 0 ? "，未收到回包" : "，回包可能不完整");
+                SetReply($"{target} · {status} · {reply.Count} 字节", reply.Text);
+                Log($"{status} · {details} · 接收 {reply.Count} 字节 · {watch.ElapsedMilliseconds} ms", reply.Warning != null);
+                return;
+            }
             IPrinterTransport transport = Network ? new TcpTransport(Address, Port) : new RawTransport(Printer ?? "");
             string result = test && transport is TcpTransport tcp
                 ? await tcp.TestAsync(CancellationToken.None)
@@ -248,7 +293,8 @@ internal sealed class ConsoleViewModel : INotifyPropertyChanged
         }
         catch (Exception ex) when (ex is IOException or ArgumentException or TimeoutException or System.Net.Sockets.SocketException)
         {
-            Log($"{(test ? "连接测试失败" : "发送失败")} · {details} · {watch.ElapsedMilliseconds} ms   {ex.Message}", true);
+            if (frames > 0) SetReply($"{target} · 查询失败，{ex.Message}");
+            Log($"{(test ? "连接测试失败" : frames > 0 ? "查询失败" : "发送失败")} · {details} · {watch.ElapsedMilliseconds} ms   {ex.Message}", true);
         }
         finally { Busy = false; }
     }
